@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Join - The College Democrats At The Citadel</title>
+<link rel="icon" type="image/x-icon" href="Permanent Photos/Search Icon.png">
+<link rel="stylesheet" type="text/css" href="general.css" />
+<style>
+
+    .joinRequirements {background-color: #F0F5F8; padding: 1% 0%; width: 100%; display:flex; justify-content: center;}
+		.joinRequirements table {margin: 0; text-align: center; width: 70%;}
+        .joinRequirements td { padding: 1%;}
+		.joinRequirements h1 {font-family: Built_Titling_BD; margin: 0px; font-size: 1.75vw;}
+		.joinRequirements p {font-family: Built_Titling_BD; margin: 0px; font-size: 1.5vw;}
+
+        .romans p {font-size: 1.75vw; font-family: Times New Roman; text-align: left;}
+        .romans li {font-size: 1.75vw; font-family: Times New Roman; text-align: left;}
+
+</style>
+</head>
+<body>
+
+<!-- WEBSITE TITLE -->
+<header>
+    <div class="websiteTitle">
+        <img src="Permanent Photos/CDS Patch.png" alt="Bulldog Democrats Logo">
+        <div>
+          <h1>The College Democrats At The Citadel</h1>
+          <h3>Sponsored By The Bulldog Democrats</h3>
+        </div>
+      </div>
+</header>
+
+<!-- TOP NAVIGATION -->
+<navigation>
+    <div class="topNavigation">
+        <div class="dropDown">
+            <a href="https://www.bulldogdemocrats.org/">HOME</a>
+        </div>
+        <div class="dropDown">
+            <a class="Active" href="Join.html">JOIN US</a>
+        </div>
+        <div class="dropDown">
+            <a href="Education.html">LIBRARY</a>
+        </div>
+        <div class="dropDown">
+            <a href="Members.html">MEMBERS</a>
+        </div>
+        <div class="dropDown">
+            <a href="https://www.bulldogsocialists.org/" target="_blank">SISTER ORG</a>
+        </div>
+        <div class="dropDown">
+            <a href="https://secure.actblue.com/donate/ydsc_thecitadelcollegedemocrats_shop" target="_blank">SHOP</a>
+        </div>
+        <div class="dropDown">
+            <a href="https://secure.actblue.com/donate/ydsc_thecitadelcollegedemocrats" target="_blank">DONATE</a>
+        </div>
+    </div>
+</navigation>
+
+<!-- MAIN CONTENT -->
+<article>
+
+    <!-- JOIN SECTION-->  
+    <form name="gform" id="gform" action="https://docs.google.com/forms/d/e/1FAIpQLSfW_VHXW1u5naiFUD_SGf_gTjLnn5KOTyMRhErB7KnLRtfaWg/formResponse" method="POST"  target="hidden_iframe" onsubmit="submitted=true;">        
+        <div class="inputForm"> 
+            <table id="formContent">
+                <!-- Questions will be inserted here dynamically -->
+            </table>
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) { nextForm(); }"></iframe>
+            <div id="navButtons">
+                <button type="button" class="inputFormButton" id="backBtn" onclick="prevForm()" style="display:none;">&lt;Back</button>
+                <button type="button" class="inputFormButton" id="nextBtn" onclick="nextForm()">Next&gt</button>
+                <input type="submit" class="inputFormButton" id="submitBtn" value="Submit" style="display:none;">
+            </div>
+            </br>
+            <!-- <span style="font-style: italic;"><a href="">Bulldog Democrat Privacy & Cybersecruity Policy</a></span> -->
+        </div>
+    </form>
+    
+    <script src="jquery-3.7.1.min.js"></script>
+    <script type="text/javascript">
+        var submitted = false;
+        var currentSet = 0;
+        var loadedSets = [];
+
+        var questionSets = [
+            // First Set
+            `
+            <tr>
+                <td colspan="2" class="inputFormTitle300">
+                    <b>Joining the College / Alumni Democrats</b>
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 50%;">
+                    First Name*:<br>
+                    <input type="text" name="entry.1835324879" maxlength="30" class="inputFormInput" required>
+                </td>
+                <td style="width: 50%;">
+                    Last Name*:<br>
+                    <input type="text" name="entry.2112857280" maxlength="30" class="inputFormInput" required>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Status:<br>
+                    <select name="entry.2014739411" class="inputFormInput">
+                        <option value="Student">Student</option>
+                        <option value="Alumni">Alumni</option>
+                        <option value="Faculty">Faculty</option>
+                        <option value="Friend">Friend</option>
+                    </select>
+                </td>
+
+                <td>
+                    Class Of:<br>
+                    <input type="text" name="entry.505726991" maxlength="30" class="inputFormInput">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Email Address*:<br>
+                    <input type="text" name="entry.1102736587" maxlength="30" class="inputFormInput" required>
+                </td>
+                <td>
+                    Phone Number*:<br>
+                    <input type="text" name="entry.2045843657" maxlength="30" class="inputFormInput" required>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Address:<br>
+                    <input type="text" name="entry.1119938228" maxlength="50" class="inputFormInput">
+                </td>
+                <td>
+                    City:<br>
+                    <input type="text" name="entry.731043336" maxlength="50" class="inputFormInput">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    State (Abbreviated):<br>
+                    <input type="text" name="entry.1958442450" maxlength="2" class="inputFormInput">
+                </td>
+                <td>
+                    Zip Code:<br>
+                    <input type="text" name="entry.1203670505" maxlength="30" class="inputFormInput">
+                </td>
+            </tr>
+            `,
+        ];
+
+        function updateForm() {
+            // Inject the set if not already added
+            if (!loadedSets.includes(currentSet)) {
+                const wrappedHtml = `<tbody class="formStep" id="formStep${currentSet}">${questionSets[currentSet]}</tbody>`;
+                $("#formContent").append(wrappedHtml);
+                loadedSets.push(currentSet);
+            }
+
+            // Hide all sets
+            $(".formStep").hide();
+
+            // Show current set
+            $(`#formStep${currentSet}`).show();
+
+            // Toggle nav buttons
+            $("#backBtn").toggle(currentSet > 0);
+            $("#nextBtn").toggle(currentSet < questionSets.length - 1);
+            $("#submitBtn").toggle(currentSet === questionSets.length - 1);
+        }
+
+        function nextForm() {
+            if (currentSet < questionSets.length - 1) {
+                currentSet++;
+                updateForm();
+            }
+        }
+
+        function prevForm() {
+            if (currentSet > 0) {
+                currentSet--;
+                updateForm();
+            }
+        }
+
+        $(document).ready(function () {
+            updateForm(); // Show first step
+        });
+    </script>
+
+
+    
+
+</article>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="bottomFooter">
+        <table style="vertical-align: bottom;">
+            <tr>
+                <td style="width: 70%;">
+                    <h3>
+                        <img src="Permanent Photos/CDS Patch.png" alt="Democrats Icon" style="height: 50px; vertical-align: middle; margin-right: 8px;">
+                        The College Democrats at The Citadel
+                    </h3>
+                    <p>
+                        <b>Public Mail Box: PO Box 171, Camden, SC 29020</b>
+                    </p>
+                    <p><a href="https://www.bulldogdemocrats.org/">Home</a>
+                        |
+                        <a href="Join.html">Join</a>
+                        |
+                        <a href="Members.html">Members</a>
+                        |
+                        <a href="https://secure.actblue.com/donate/ydsc_thecitadelcollegedemocrats" target="_blank">Donate</a>
+                        |
+                        <a href="PrivacyPolicy.html" target="_blank">Privacy Police</a>
+                        |
+                        <a href="mailto:TheCitadelCollegeDemocrats@YoungDemocratsofSC.com" target="_blank">TheCitadelCollegeDemocrats@YoungDemocratsofSC.com</a>
+                    </p>
+                    <p><i>
+                        The College Democrats at The Citadel is an officially recognized student chapter affiliated with the Young Democrats of South Carolina (YDSC), a South Carolina registered Section 527 political organization.
+                    </p></i>
+                    <p><i>
+                        Any views expressed by the College Democrats at The Citadel, the College Democrats of South Carolina, the Young Democrats of South Carolina, or their respective leaders and members are those of the individuals or organizations expressing them and do not necessarily represent the views of The Citadel, the Corps of Cadets, the U.S. Department of War, or the South Carolina Military Department.
+                    </p></i>
+                    <p><i>
+                        © The College Democrats at The Citadel. Paid for by the Young Democrats of South Carolina. Not authorized by any candidate or candidate's committee.
+                    </p></i>
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 100%; vertical-align: center;">
+                    <a href="https://www.instagram.com/TheCitadelCollegeDemocrats/" target="_blank"><img src="Permanent Photos/Icon_Instagram.png" onmouseover="this.src='Permanent Photos/Icon_Instagram_Hover.png';" onmouseout="this.src='Permanent Photos/Icon_Instagram.png';" width="5%" alt="Button to The Citadel College Democrats' Instagram"></a>               
+                    <a href="https://www.facebook.com/TheCitadelCollegeDemocrats/" target="_blank"><img src="Permanent Photos/Icon_Facebook.png" onmouseover="this.src='Permanent Photos/Icon_Facebook_Hover.png';" onmouseout="this.src='Permanent Photos/Icon_Facebook.png';" width="5%" alt="Button to The Citadel College Democrats' Facebook"></a>
+                    
+                    <a href="mailto:TheCitadelCollegeDemocrats@YoungDemocratsofSC.com" target="_blank"><img src="Permanent Photos/Icon_Gmail.png" onmouseover="this.src='Permanent Photos/Icon_Gmail_Hover.png';" onmouseout="this.src='Permanent Photos/Icon_Gmail.png';" width="5%" alt="Button to The Citadel College Democrats' Gmail"></a>
+                    <a href="https://secure.actblue.com/donate/ydsc_thecitadelcollegedemocrats" target="_blank"><img src="Permanent Photos/Icon_ActBlue.png" onmouseover="this.src='Permanent Photos/Icon_ActBlue_Hover.png';" onmouseout="this.src='Permanent Photos/Icon_ActBlue.png';" width="5%" alt="Button to The Citadel College Democrats' ActBlue"></a>
+                </td>
+            </tr>
+        </table>
+        </br>   
+    </div>
+</footer>
+
+</body>
+
+
+<script src="jquery-3.7.1.min.js"></script>
+<script type="text/javascript">var submitted=false;</script>
+<script type="text/javascript">
+    $('#gform').on('submit', function(e) {
+    $('#gform *').fadeOut(1000);
+    $('#gform').prepend(
+     '<span class="inputFormThanks" style="margin: 0% 10% 0% 0%;"></br><div>Thank You For Your Interest In Joining, A Representative Will Be In Contact Shortly</div></span>'
+    );});
+</script>
+
+
+</html>
